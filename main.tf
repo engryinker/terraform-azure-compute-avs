@@ -7,10 +7,10 @@ module "private_cloud" {
   version  = "0.13.0"
   for_each = var.private_clouds
 
-  name                                 = each.value.name
+  name                                 = local.private_clouds_names[each.key]
   location                             = var.location
   resource_group_resource_id           = data.azurerm_resource_group.this.id
-  tags                                 = coalesce(each.value.tags, var.tags)
+  tags                                 = local.private_clouds_tags[each.key]
   enable_telemetry                     = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   avs_network_cidr                     = each.value.avs_network_cidr
   customer_managed_key                 = each.value.customer_managed_key
